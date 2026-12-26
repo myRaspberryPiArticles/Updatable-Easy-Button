@@ -5,8 +5,8 @@ I made this Staples inspired big easy button, but it is entirely 3D printed and 
 
 [Pictures](#pictures-of-the-project)<br>
 [How it works](#how-it-works)<br>
-[Matrix](#ml-model)<br>
-[Speaker](#camera)<br>
+[Matrix](#matrix)<br>
+[Speaker](#speaker)<br>
 [BOM](#bill-of-materials-electric-components)<br>
 
 ## Pictures of the project
