@@ -12,16 +12,18 @@ I made this Staples inspired big easy button, but it is entirely 3D printed and 
 
 ## Pictures of the project
 
-<img width="167" height="76" alt="WhatsApp Image 2026-07-16 at 19 56 24 (2)" src="https://github.com/user-attachments/assets/c12250c2-a737-4fe2-8dd2-f8694362e664" />
-<img width="167" height="76" alt="WhatsApp Image 2026-07-16 at 19 56 24 (1)" src="https://github.com/user-attachments/assets/ea84ed18-ed79-4549-be2c-5c72f600e9e9" />
-<br>
-<img width="167" height="76" alt="WhatsApp Image 2026-07-16 at 19 56 23 (3)" src="https://github.com/user-attachments/assets/050a2b43-8bd4-47a6-ac51-df6479f5b6e0" />
-<img width="167" height="76" alt="WhatsApp Image 2026-07-16 at 19 56 21" src="https://github.com/user-attachments/assets/d8cdc08c-efc5-4632-b5cf-f0bc010bb24e" />
-<br>
-<img width="76" height="167" alt="WhatsApp Image 2026-07-16 at 19 56 20 (1)" src="https://github.com/user-attachments/assets/cd391588-5b07-4eff-926f-93d17f334f90" />
-<img width="76" height="167" alt="WhatsApp Image 2026-07-16 at 19 56 23" src="https://github.com/user-attachments/assets/3a27b525-3780-483a-9e2c-b46a568d9543" />
-<img width="76" height="167" alt="WhatsApp Image 2026-07-16 at 19 56 23 (2)" src="https://github.com/user-attachments/assets/17bce2bb-e4fe-40bb-b398-504d4dbfb448" />
-<img width="76" height="167" alt="WhatsApp Image 2026-07-16 at 19 56 22 (1)" src="https://github.com/user-attachments/assets/80627669-e05b-4296-a6c8-90f28469a911" />
+<table>
+  <tr>
+    <td><img src="https://github.com/user-attachments/assets/1f803feb-33d4-432e-8046-a740e9833a98" alt="IMG_3877" width="100%"></td>
+    <td><img src="https://github.com/user-attachments/assets/e23cbfc8-d22f-429e-935a-7ce2c9d6daa3" alt="IMG_3874" width="100%"></td>
+    <td><img src="https://github.com/user-attachments/assets/991748b9-be5c-4064-9cad-ff2165b989eb" alt="IMG_3879" width="100%"></td>
+  </tr>
+  <tr>
+    <td><img src="https://github.com/user-attachments/assets/19421320-ac54-4c0c-93ed-fb7c22490727" alt="IMG_3878" width="100%"></td>
+    <td><img src="https://github.com/user-attachments/assets/1555dd26-0b59-402d-8194-ca227e95b7fe" alt="IMG_3871" width="100%"></td>
+    <td><img src="https://github.com/user-attachments/assets/89d2395c-a33e-4d43-a372-5e0b2622861d" alt="IMG_3869" width="100%"></td>
+  </tr>
+</table>
 
 ## How it works
 
