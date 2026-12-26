@@ -7,6 +7,7 @@ I made this Staples inspired big easy button, but it is entirely 3D printed and 
 [How it works](#how-it-works)<br>
 [Matrix](#matrix)<br>
 [Speaker](#speaker)<br>
+[Case](#case)<br>
 [BOM](#bill-of-materials-electric-components)<br>
 
 ## Pictures of the project
@@ -24,37 +25,39 @@ I made this Staples inspired big easy button, but it is entirely 3D printed and 
 
 ## How it works
 
+This project is rather simple and is possible to recreate in a bare way on a breadboard, with all the components doing their designated tasks. When you click the button, that signal is the call that then makes the MAX98357A play the sound on the speaker, while the 8x8 ultra-bright matrix display and backpack scroll text of what the user wants to say. After powering on, there is also a small red LED light that comes on.
 
-<img width="470" align="right" alt="Screenshot" src="https://github.com/user-attachments/assets/c1bc298a-543f-4ba3-a413-d672ba14d3a6" style="margin-left: 20px; margin-bottom: 10px; border: none !important; box-shadow: none !important;">
-
-This flow chart shows all the processes that the code goes through to classify the data. The first stage is to detect motion, and once that starts it goes into the main loop that calssifies the waste. 
-
-The main loop consist of 4 turning points, where there is a choice, and two of them come from the manual override feature which inverses the final decision of the ML Model. One of the other ones is the threshold which you can set as a percentage to change how strict you would like the ML Model to finalise the answer. 
-
-After finally deciding, two servos tilt a cardboard base to dump the waste into the trash side or recycle side, and in my case the bin is just a shelf split by cardboard. Then, it can go back into the idling mode where it awaits motion.
-
-Another important thing to mention is that the trash bin itself does not need a WiFi or Bluetooth connection to work! It can run anywhere as long as there is a stable power source to power everything!
+The code addresses each letter of the alphabet along with a ?, !, . and - with binary literals like `0b00110`. This allows an inputted text phrase like 'easy' to be made with many of these binary literals, to tell the display what to show as what letter, and put them together in a legible way. It scrolls by moving each displayed 8x8 one pixel to the left each time using the offset tool from the `adafruit_ht16k33.matrix` library.
 
 ## Matrix
 
-The ML Model is attached in the files as pictures and also the ZIP folder for you to put it on a Pi. The ML Model gives the percentage of what class it is to make sure it is accurate. It uses real life photos inside the trash bin to improve accuracy of the model. 
+I use the 1.2" 8 x 8 Ultra Bright Square White LED Matrix + Backpack from Adafruit, and this arrangement is super simple to work with if done correctly. Using this 
+[article](https://learn.adafruit.com/adafruit-led-backpack/1-2-8x8-matrix) you can also find code, but it may not be for the ultra bright version, so you can use my code and setup for reference. 
 
-I used [Teachable Machines](https://teachablemachine.withgoogle.com/train/image) to train the model, with photos from a premade dataset on [Kaggle](https://www.kaggle.com) as well as real examples of what the camera can see.
+Remember to solder the display the correct way on the backpack if you have not already done so, as it was a pain to redo and flip after I soldered it the wrong way. Adafruit does explicitly mention this so check out their exact assembly guide, and they do also say it is near impossible to desolder if done wrong.
 
-After every run of the trash bin, it also aves an image to the respective folder based on what the waste is, trash or recycle. These can them be put back into the model to collect even more real life scenarios of trash.
+For anyone who might have soldered it the wrong way and found it didn't work, here is how I desoldered it and made do. First, you get a craft knife with a sharp blade, and using the small corner bits on the bottom of the display, you can actually access the pins and snip them from the soldered backpack. Then, I found it easy to bend the shortened pins back straight, but one should be careful not to break them off, as if that happens it is extremely hard to reuse. After you have procured the matrix from the separate backpack, grab some headers to expand the small pins on the backpack. Remove each metal pin from the plastic holder on the header, and then push it into the soldered and cut pin on the backpack, from the bottom onto the top. You can heat the pins and the use tweezers to push them in accurately. You should them have some pins popping out of the top of the backpack to then be soldered back to the display. This step is quite delicate, but what you lastly have to do is align the matrix on the backpack so the pins touch the newly installed headers and are accessible through the soldering iron tip, to apply solder and hold together.
 
 ## Speaker
 
-I use a generic RPI Camera which does the job in both capturing photos and also detecting motion. The motion is detected by finding out how many pixels have changed in the cmaera's view, and this also uses a threshold which can be adjusted if it mistriggers or  doesn't detect anything. I mounted the camera inside the Neopixel, so majority of the light is aimed at the same place as is viewed by the camera. This setup is then hot glued in a position where the camera has a good vantage point.
+Powered by the previously mentioned MAX98357A amplifier, I use a generic speaker with this amplifier board to output sounds without need for an SD card or complex arrangement. I use the power pins and the LRC, BCLK and DIN pins. This setup and code can easily be found on this [article](https://learn.adafruit.com/adafruit-max98357-i2s-class-d-mono-amp/circuitpython-wiring-test).
+
+Then using the code on this repo, or the example code, you can upload a `mp3` or `wav` file to the microcontroller's drive through your computer, with an appropriate name matching the one used in your code to play that file. Keep in mind you cannot play long files or songs because of the small storage amount on your microcontroller's memory.
+
+## Case
+
+This case was an edited version of [this](https://www.printables.com/model/80920-shut-up-easy-button/files) easy button on Printables, and AMP code helped redesign the base to have the right height and sloped structure. The top/button cap is painted red with acrylic paint, and the matrix is inserted. The Pico, speaker and power LED all sit on the CutOut.stl file's base and are hot glued in place. Then, you can sand down and neatly fit on the other base piece and glue that in place to go around the wall with port cutouts.
+
+I used some janky methods inside the button, like using another key switch to click better and not get stuck; and using Lego pieces and other random things to support the button cap with correct orientation.
 
 ## Bill of Materials (Electric components)
 | Part | Where to buy |
 | :--- | :---: |
-| Raspberry Pi 4 Model B | [PiHut](https://thepihut.com/products/raspberry-pi-4-model-b?variant=20064052674622) |
-| SD Card | Anywhere |
-| Pi Camera | [Amazon](https://www.amazon.co.uk/AZDelivery-⭐⭐⭐⭐⭐-Camera-Raspberry-Ebook/dp/B076FB1KCW/ref=sr_1_10?crid=3ATAF7NSL5FXN&dib=eyJ2IjoiMSJ9.bZhTDnrkgJSY2J8TROWarFFSp1GwyXcIU5DzCH4kws4nwXbN7_bUY-Fj0kCoYBaKkD0Z4lOO0x9DwXfIDerI2bUaXpSGyfq8VH1sSpmW3FqYXEBSPJENJyP6wMOZULvZ8Cf0ysGaQSU84kb8oHvSVn52QblJuj0daCmaWWzraLVxyJrN0b0TtNMykN_aNXd-HTPDbJeBv__MB9kmSkGordYE4rhubbqC-L8zslmi2n4.EcHSrhFO6fDHMrJyE3ZnrodMEY5ZD8vHrjphffWe0K8&dib_tag=se&keywords=pi%2Bcamera&qid=1784231364&sprefix=pi%2Bcamer%2Caps%2C117&sr=8-10&th=1) |
-| Neopixel | [PiHut](https://thepihut.com/products/adafruit-neopixel-ring-16-x-5050-rgb-led-with-integrated-drivers) |
-| LCD | [PiHut](https://thepihut.com/products/waveshare-blue-16x2-i2c-lcd-module-3-3v-5v-with-backlight-control) |
-| Buttons | [PiHut](https://thepihut.com/products/colorful-round-tactile-button-switch-assortment-15-pack) |
-| Servo (x2) | [PiHut](https://thepihut.com/products/towerpro-servo-motor-sg90-digital) |
-| Wires and jumper cables | Anywhere |
+| Raspberry Pi Pico | [PiHut](https://thepihut.com/products/raspberry-pi-pico-w) |
+| Small 1.2" 8 x 8 Ultra Bright Square White LED Matrix + Backpack | [PiHut](https://thepihut.com/products/adafruit-small-1-2-8x8-ultra-bright-square-white-led-matrix-backpack) |
+| MAX98357A | [PiHut](https://thepihut.com/products/adafruit-i2s-3w-class-d-amplifier-breakout-max98357a) |
+| Speaker | [PiHut](https://thepihut.com/products/mini-oval-speaker-8-ohm-1-watt) |
+| LED | Anywhere |
+| Key Switches | Anywhere, no specific type NEEDED |
+
+All these products are also sold through other vendors such as AliExpress or Amazon for much cheaper if you want to find them there. 
