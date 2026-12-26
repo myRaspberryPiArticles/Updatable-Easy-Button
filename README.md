@@ -5,7 +5,7 @@ I made this Staples inspired big easy button, but it is entirely 3D printed and 
 
 [Pictures](#pictures-of-the-project)<br>
 [How it works](#how-it-works)<br>
-[Matrixl](#ml-model)<br>
+[Matrix](#ml-model)<br>
 [Speaker](#camera)<br>
 [BOM](#bill-of-materials-electric-components)<br>
 
@@ -35,7 +35,7 @@ After finally deciding, two servos tilt a cardboard base to dump the waste into 
 
 Another important thing to mention is that the trash bin itself does not need a WiFi or Bluetooth connection to work! It can run anywhere as long as there is a stable power source to power everything!
 
-## ML Model
+## Matrix
 
 The ML Model is attached in the files as pictures and also the ZIP folder for you to put it on a Pi. The ML Model gives the percentage of what class it is to make sure it is accurate. It uses real life photos inside the trash bin to improve accuracy of the model. 
 
@@ -43,21 +43,9 @@ I used [Teachable Machines](https://teachablemachine.withgoogle.com/train/image)
 
 After every run of the trash bin, it also aves an image to the respective folder based on what the waste is, trash or recycle. These can them be put back into the model to collect even more real life scenarios of trash.
 
-## Camera
+## Speaker
 
 I use a generic RPI Camera which does the job in both capturing photos and also detecting motion. The motion is detected by finding out how many pixels have changed in the cmaera's view, and this also uses a threshold which can be adjusted if it mistriggers or  doesn't detect anything. I mounted the camera inside the Neopixel, so majority of the light is aimed at the same place as is viewed by the camera. This setup is then hot glued in a position where the camera has a good vantage point.
-
-## Neopixel
-
-There is a 16 LED Neopixel ring that acts as a status light and flash light when taking the photo. Red is in progress state, when it runs through the ML Model and manual input. Green is free and idling state where it awaits motion. It quickly flashes white to take the photo for sending it to the ML Model and storing it.
-
-## Buttons and their functions
-
-There are two buttons, one for shutting down the Pi (the red one), and one that is the manual override if the ML Model is wrong (the green one). It is important to shutdown the Pi, and as it is not a Pi 5 with shutdown button, I put one myself to ensure safe power offs. The manual override button inverses the output and instead of saving the image to the folder the ML Model originally would, it saves it to the other one.
-
-## Hardware
-
-The outside frame is some wood bought form a local hardware store, and then cut and glued to for a wooden cuboid. Then, I cut paper to the right size to cover up the space, and glue it to the edge to keep it clean and tight. The Pi is mounted with the screw holes it has, and the rest of the components are hot glued on.
 
 ## Bill of Materials (Electric components)
 | Part | Where to buy |
