@@ -14,7 +14,7 @@ I made this Staples inspired big easy button, but it is entirely 3D printed and 
 
 <table>
   <tr>
-    <td><img src="https://github.com/user-attachments/assets/1f803feb-33d4-432e-8046-a740e9833a98" alt="IMG_3877" width="100%"></td>
+    <td><img src="https://github.com/user-attachments/assets/f1a90b01-bb41-4a32-88a8-8de3250979d3" alt="IMG_3874" width="100%"></td>
     <td><img src="https://github.com/user-attachments/assets/e23cbfc8-d22f-429e-935a-7ce2c9d6daa3" alt="IMG_3874" width="100%"></td>
     <td><img src="https://github.com/user-attachments/assets/991748b9-be5c-4064-9cad-ff2165b989eb" alt="IMG_3879" width="100%"></td>
   </tr>
